@@ -1,0 +1,41 @@
+let quantidade = ("Quantas notas deseja cadastrar?");
+
+let notas = [];
+
+for (let i = 0; i < quantidade; i++) {
+    let nota = ("Digite a nota " + (i + 1) + ":");
+    notas.push(nota);
+}
+
+let maiorNota = notas[0];
+let menorNota = notas[0];
+let soma = 0;
+let aprovados = 0;
+let reprovados = 0;
+
+for (let i = 0; i < quantidade; i++) {
+
+    soma = soma + notas[i];
+
+    if (notas[i] > maiorNota) {
+        maiorNota = notas[i];
+    }
+
+    if (notas[i] < menorNota) {
+        menorNota = notas[i];
+    }
+
+    if (notas[i] >= 7) {
+        aprovados++;
+    } else {
+        reprovados++;
+    }
+}
+
+let media = soma / quantidade;
+
+console.log("Maior nota: " + maiorNota);
+console.log("Menor nota: " + menorNota);
+console.log("Média da turma: " + media.toFixed(2));
+console.log("Quantidade de aprovados: " + aprovados);
+console.log("Quantidade de reprovados: " + reprovados);
